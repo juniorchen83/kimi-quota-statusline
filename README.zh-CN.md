@@ -5,13 +5,13 @@
 Kimi Code CLI 底部状态栏增强插件：把底部第一行替换为信息密集的彩色状态栏，额度数据**与 `/usage` 完全同源**（直连官方 `GET /coding/v1/usages` 接口）。
 
 ```
-YOLO · K3·max [1M] · 5h ███░░░ 55% 1h25m · 7d █████░ 85% 12h25m · 今日 37.6M ¥117.96 · pollen-project
+YOLO · K3·max [1M] · 5h 55% 1h25m · 7d █████░ 85% 12h25m · 今日 37.6M · pollen-project
 ```
 
 进入 **swarm 模式**时，品牌蓝(`#4FA8FF`）水波自 `swarm` 标记处向两侧荡开，约 8 秒后收敛为静态品牌蓝标记：
 
 ```
-YOLO · K3·max [1M] · swarm · 5h ███░░░ 58% 1h20m · 7d █████░ 85% 12h20m · 今日 40.9M ¥125.15 · pollen-project
+YOLO · K3·max [1M] · swarm · 5h 58% 1h20m · 7d █████░ 85% 12h20m · 今日 40.9M · pollen-project
 ```
 
 ## 显示内容
@@ -21,8 +21,9 @@ YOLO · K3·max [1M] · swarm · 5h ███░░░ 58% 1h20m · 7d ███
 | 权限模式 | `YOLO` / `AUTO` / `MANUAL`（大写，分色） | 状态栏 stdin 快照 |
 | 模型·思考强度 `[上下文]` | `K3·max [1M]`，强度从当前会话 wire 日志重建 | wire.jsonl |
 | swarm 特效 | 进入时品牌蓝水波双向扩散（~8s)，随后静态蓝标 | wire.jsonl `swarm_mode.*` |
-| `5h` / `7d` 额度条 | 6 格进度条 + 已用百分比 + 重置倒计时，绿/黄/红三档 | **官方 `/usages` 接口**（10 分钟内有效，失败回退校准值） |
-| 今日消耗 | token 量 + 估算金额 | wire.jsonl `usage.record` 聚合 |
+| `7d` 额度条 | 6 格进度条 + 已用百分比 + 重置倒计时，绿/黄/红三档 | **官方 `/usages` 接口**（10 分钟内有效，失败回退校准值） |
+| `5h` 额度 | 已用百分比 + 重置倒计时，绿/黄/红三档 | **官方 `/usages` 接口**（10 分钟内有效，失败回退校准值） |
+| 今日消耗 | token 量 | wire.jsonl `usage.record` 聚合 |
 | git 分支 / 项目目录 | ⎇ 分支、目录名 | stdin 快照 |
 
 ## 金额口径

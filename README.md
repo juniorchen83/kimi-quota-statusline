@@ -5,13 +5,13 @@
 A status line plugin for [Kimi Code CLI](https://github.com/MoonshotAI/kimi-code) (≥ 0.30.0). It replaces the footer's first line with a dense, colorful status bar whose quota data comes **straight from the official `GET /coding/v1/usages` endpoint — the same source as the built-in `/usage` command**.
 
 ```
-YOLO · K3·max [1M] · 5h ███░░░ 55% 1h25m · 7d █████░ 85% 12h25m · 今日 37.6M ¥117.96 · pollen-project
+YOLO · K3·max [1M] · 5h 55% 1h25m · 7d █████░ 85% 12h25m · 今日 37.6M · pollen-project
 ```
 
 When **swarm mode** is entered, a brand-blue (`#4FA8FF`) water ripple spreads outward from the `swarm` marker for ~8 seconds, then settles back to a static brand-blue badge:
 
 ```
-YOLO · K3·max [1M] · swarm · 5h ███░░░ 58% 1h20m · 7d █████░ 85% 12h20m · 今日 40.9M ¥125.15 · pollen-project
+YOLO · K3·max [1M] · swarm · 5h 58% 1h20m · 7d █████░ 85% 12h20m · 今日 40.9M · pollen-project
 ```
 
 ## What it shows
@@ -21,8 +21,9 @@ YOLO · K3·max [1M] · swarm · 5h ███░░░ 58% 1h20m · 7d ███
 | Permission mode | `YOLO` / `AUTO` / `MANUAL` (uppercase, color-coded) | status line stdin snapshot |
 | Model · effort `[context]` | `K3·max [1M]`; effort rebuilt from the session wire log | `wire.jsonl` |
 | swarm effect | water-ripple burst on entry, then a static brand-blue marker | `wire.jsonl` `swarm_mode.*` |
-| `5h` / `7d` quota bars | 6-cell bar + used % + reset countdown, green/yellow/red | **official `/usages` endpoint** (fresh ≤ 10 min, calibrated fallback) |
-| Today's usage | tokens + estimated cost | `wire.jsonl` `usage.record` aggregation |
+| `7d` quota bar | 6-cell bar + used % + reset countdown, green/yellow/red | **official `/usages` endpoint** (fresh ≤ 10 min, calibrated fallback) |
+| `5h` quota | used % + reset countdown, green/yellow/red | **official `/usages` endpoint** (fresh ≤ 10 min, calibrated fallback) |
+| Today's usage | token count | `wire.jsonl` `usage.record` aggregation |
 | git branch / directory | ⎇ branch, basename of cwd | stdin snapshot |
 
 ## Cost estimation
