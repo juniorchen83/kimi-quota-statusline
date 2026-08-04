@@ -34,14 +34,14 @@ YOLO · K3·max [1M] · swarm · 5h ███░░░ 58% 1h20m · 7d ███
 方式一（推荐，作为插件）:
 
 ```
-/plugins install https://github.com/3209621-dotcom/kimi-quota-statusline
+/plugins install https://github.com/juniorchen83/kimi-quota-statusline
 /kimi-quota-statusline:install
 ```
 
 方式二（手动）:
 
 ```bash
-git clone https://github.com/3209621-dotcom/kimi-quota-statusline.git
+git clone https://github.com/juniorchen83/kimi-quota-statusline.git
 bash kimi-quota-statusline/install.sh   # 自动备份 tui.toml、写入 [status_line].command、kimi doctor 校验
 # 然后在 TUI 运行 /reload-tui
 ```

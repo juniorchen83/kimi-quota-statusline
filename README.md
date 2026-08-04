@@ -34,14 +34,14 @@ Per-token pricing follows Kimi's official open-platform rates (K3: input ¥20/M 
 As a plugin (recommended):
 
 ```
-/plugins install https://github.com/3209621-dotcom/kimi-quota-statusline
+/plugins install https://github.com/juniorchen83/kimi-quota-statusline
 /kimi-quota-statusline:install
 ```
 
 Or manually:
 
 ```bash
-git clone https://github.com/3209621-dotcom/kimi-quota-statusline.git
+git clone https://github.com/juniorchen83/kimi-quota-statusline.git
 bash kimi-quota-statusline/install.sh   # backs up tui.toml, writes [status_line].command, validates with kimi doctor
 # then run /reload-tui in the TUI
 ```
