@@ -353,18 +353,22 @@ def main():
     if tokens:
         off = tokens.get('official') or {}
         off_fresh = off and (time.time() - off.get('ts', 0)) < OFFICIAL_FRESH_S
-        for label, used_key, limit, okey in (('5h', 'h5', PLAN_5H_LIMIT, 'h5'),
-                                             ('7d', 'd7', PLAN_7D_LIMIT, 'wk')):
+        for label, used_key, limit, okey, show_bar in (
+                ('5h', 'h5', PLAN_5H_LIMIT, 'h5', False),
+                ('7d', 'd7', PLAN_7D_LIMIT, 'wk', True)):
             if off_fresh and off.get(f'{okey}_limit'):
                 ratio = min(1.0, off[f'{okey}_used'] / off[f'{okey}_limit'])
                 reset_iso = off.get(f'{okey}_reset', '')
             else:
                 ratio = min(1.0, tokens.get(used_key, 0) / limit) if limit > 0 else 0
                 reset_iso = ''
-            filled = min(6, max(0, round(ratio * 6)))
             color = GREEN if ratio < 0.6 else (YELLOW if ratio < 0.85 else RED)
-            bar = c('█' * filled, color) + c('░' * (6 - filled), DIM)
-            seg = c(f'{label} ', DIM) + bar + ' ' + c(f'{round(100 * ratio)}%', color, BOLD)
+            if show_bar:
+                filled = min(6, max(0, round(ratio * 6)))
+                bar = c('█' * filled, color) + c('░' * (6 - filled), DIM)
+                seg = c(f'{label} ', DIM) + bar + ' ' + c(f'{round(100 * ratio)}%', color, BOLD)
+            else:
+                seg = c(f'{label} ', DIM) + c(f'{round(100 * ratio)}%', color, BOLD)
             hint = reset_hint(reset_iso)
             if hint:
                 seg += c(f' {hint}', DIM)
@@ -379,12 +383,9 @@ def main():
     if git:
         line1.append(c(f'⎇ {git}', GREEN))
 
-    # 今日 token + 金额(按官方定价) + 项目目录
+    # 今日 token + 项目目录
     if tokens:
         seg = c(f"今日 {fmt_tokens(tokens.get('today', 0))}", YELLOW)
-        cost = tokens.get('today_cost')
-        if cost is not None:
-            seg += ' ' + c(f'¥{cost:.2f}', YELLOW, BOLD)
         line1.append(seg)
     cwd = pick(snap, 'cwd', 'work_dir', 'workDir')
     if cwd:
